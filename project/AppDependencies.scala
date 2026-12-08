@@ -10,13 +10,11 @@ object AppDependencies {
   )
 
   val test: Seq[ModuleID] = Seq(
-    "org.scalacheck"        %% "scalacheck"              % "1.20.0",
     "org.mockito"            % "mockito-core"            % "5.24.0",
     "org.scalatestplus"     %% "mockito-5-12"            % "3.2.19.0",
     "org.scalacheck"        %% "scalacheck"              % "1.20.0",
     "org.scalatestplus"     %% "scalacheck-1-18"         % "3.2.19.0",
     "uk.gov.hmrc"           %% "bootstrap-test-play-30"  % "10.9.0",
-    "org.scalatestplus"     %% "scalacheck-1-18"         % "3.2.19.0",
     "uk.gov.hmrc.mongo"     %% "hmrc-mongo-test-play-30" % "2.14.0",
     "com.vladsch.flexmark"   % "flexmark-all"            % "0.64.8",
     "com.github.tomakehurst" % "wiremock-standalone"     % "3.0.1"
