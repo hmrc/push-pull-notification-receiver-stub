@@ -19,7 +19,6 @@ package repositories
 import models.BoxId
 import models.Notification
 import models.formats.MongoFormats
-import org.mongodb.scala.ObservableFuture
 import org.bson.codecs.configuration.CodecRegistries
 import org.mongodb.scala.MongoClient
 import org.mongodb.scala.MongoCollection
@@ -74,11 +73,11 @@ class NotificationsRepository @Inject() (mongo: MongoComponent)(implicit ec: Exe
       )
 
   def find(boxId: BoxId): Future[Seq[Notification]] =
-    collection.find(Filters.eq("boxId", Codecs.toBson(boxId.value))).toFuture
+    collection.find(Filters.eq("boxId", Codecs.toBson(boxId.value))).toFuture()
 
   def insert(notification: Notification): Future[Unit] =
-    collection.insertOne(notification).toFuture.map(_ => ())
+    collection.insertOne(notification).toFuture().map(_ => ())
 
   def deleteAll(): Future[Unit] =
-    collection.deleteMany(BsonDocument()).toFuture.map(_ => ())
+    collection.deleteMany(BsonDocument()).toFuture().map(_ => ())
 }
